@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field rotor aerodynamics benchmark</title>
+<link rel="stylesheet" href="ironlab/ironlab.css">
+<script type="module" src="ironlab/ironlab.js"></script>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #222; background: #fff; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.1rem; margin-top: 2.5rem; }
+  .lead { color: #555; margin-top: 0; }
+  ironlab-figure { margin: 1.5rem 0; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.3rem 0.8rem; border-bottom: 1px solid #ddd; text-align: right; }
+  th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #666; }
+</style>
+</head>
+<body>
+<h1>Field rotor aerodynamics benchmark</h1>
+<p class="lead">Normal and tangential force coefficients against angle of attack at three blade sections
+of the ECN HAT-25 rotor (IEA Wind Task 18), averaged in 1° bins, against the submitted models.</p>
+
+<ironlab-figure src="figures/cn.fig.json" name="cn" theme="light"
+  alt="Normal force coefficient against angle of attack at three blade sections"></ironlab-figure>
+<ironlab-figure src="figures/ct.fig.json" name="ct" theme="light"
+  alt="Tangential force coefficient against angle of attack at three blade sections"></ironlab-figure>
+
+<h2>RMS difference from the measured mean</h2>
+<!-- metrics -->
+
+<footer>
+Data: Schepers, J.G., Brand, A.J. Enhanced Field Rotor Aerodynamics – ECN.
+<a href="https://doi.org/10.5281/zenodo.10014602">doi:10.5281/zenodo.10014602</a>, CC BY 4.0.
+Figures: <a href="https://github.com/thclark/ironlab">IronLab</a>, AGPL-3.0.
+<!-- repo -->
+</footer>
+</body>
+</html>

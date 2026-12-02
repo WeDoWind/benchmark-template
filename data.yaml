@@ -1,0 +1,9 @@
+# Raw data on Zenodo. bench.fetch downloads each file on first use and checks its md5.
+# Pin the version DOI, not the concept DOI, so that a rebuild always reads the same files.
+ecn:
+  title: Enhanced Field Rotor Aerodynamics - ECN
+  creators: ["Schepers, J.G.", "Brand, A.J."]
+  license: CC-BY-4.0
+  doi: 10.5281/zenodo.10014602
+  files:
+    rottim_prof_merged.csv: 86f12fcafe4a109531a23b0412a5db5c
