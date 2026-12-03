@@ -1,5 +1,9 @@
 # Benchmark template
 
+Host your benchmark results online. **[See the live example →](https://wedowind.github.io/benchmark-template/)**
+
+## About this example
+
 A minimal open benchmark: raw data on Zenodo, light results and model submissions in Git, and an
 interactive comparison on GitHub Pages, drawn with [IronLab](https://ironlab.org).
 
