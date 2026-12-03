@@ -36,3 +36,9 @@ def main() -> None:
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text("\n".join(lines) + "\n")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(lines) - 1} bins")
+
+
+def read() -> dict[str, np.ndarray]:
+    """results/experiment.csv as columns of floats."""
+    names = OUT.open().readline().strip().split(",")
+    return dict(zip(names, np.loadtxt(OUT, delimiter=",", skiprows=1, ndmin=2).T))

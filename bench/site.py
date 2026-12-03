@@ -6,14 +6,15 @@ import os
 import shutil
 import tarfile
 import urllib.request
+from html import escape
 
 import numpy as np
 
-from .check import SUBMISSIONS, read
+from .check import SUBMISSIONS, columns, load
 from .fetch import CACHE, ROOT
 from .ironlab import Figure
-from .process import OUT as EXPERIMENT
 from .process import SECTIONS
+from .process import read as read_experiment
 
 SITE = ROOT / "_site"
 IRONLAB = "0.18.0"
@@ -25,14 +26,16 @@ COLOURS = ("#0072b2", "#d55e00", "#009e73", "#cc79a7", "#e69f00", "#56b4e9")  # 
 def main() -> None:
     shutil.rmtree(SITE, ignore_errors=True)
     (SITE / "figures").mkdir(parents=True)
-    experiment = read(EXPERIMENT)
-    models = {path.stem: read(path) for path in sorted(SUBMISSIONS.glob("*.csv"))}
+    experiment = read_experiment()
+    submissions = [load(path) for path in sorted(SUBMISSIONS.glob("*.json"))]
+    models = {s["model"]: columns(s) for s in submissions}
 
     for q, label in QUANTITIES.items():
         figure(q, label, experiment, models).save(SITE / "figures" / f"{q}.fig.json")
 
     page = (ROOT / "site" / "index.html").read_text()
     page = page.replace("<!-- metrics -->", table(experiment, models))
+    page = page.replace("<!-- setups -->", setups(submissions))
     if repo := os.environ.get("GITHUB_REPOSITORY"):  # set in GitHub Actions
         page = page.replace("<!-- repo -->", f'Source: <a href="https://github.com/{repo}">{repo}</a>.')
     (SITE / "index.html").write_text(page)
@@ -78,8 +81,20 @@ def table(experiment: dict, models: dict) -> str:
         for q in QUANTITIES:
             cells = "".join(f"<td>{'–' if (v := rms(experiment, model, r_R, q)) is None else f'{v:.3f}'}</td>"
                             for r_R in SECTIONS)
-            rows.append(f"<tr><td>{name if q == 'cn' else ''}</td><td>{q}</td>{cells}</tr>")
+            rows.append(f"<tr><td>{escape(name) if q == 'cn' else ''}</td><td>{q}</td>{cells}</tr>")
     return f"<table><tr><th>Model</th><th></th>{head}</tr>{''.join(rows)}</table>"
+
+
+def setups(submissions: list[dict]) -> str:
+    """Each model's code and setup, as submitted."""
+    items = []
+    for s in submissions:
+        code = ""
+        if c := s.get("code"):
+            name = f'<a href="{escape(c["url"])}">{escape(c["name"])}</a>' if "url" in c else escape(c["name"])
+            code = f"{name} {escape(c['version'])}. "
+        items.append(f"<dt>{escape(s['model'])}</dt><dd>{code}{escape(s['setup'])}</dd>")
+    return f"<dl>{''.join(items)}</dl>"
 
 
 def install_ironlab() -> None:
